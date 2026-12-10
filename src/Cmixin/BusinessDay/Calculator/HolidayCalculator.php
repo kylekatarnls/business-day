@@ -182,9 +182,7 @@ class HolidayCalculator extends CalculatorBase
 
         return [
             '/julian\s+(\d+)-(\d+)/i'                      => [$this, 'convertJulianDate'],
-            // Korean dates use KoreanLunarCalendar.
-            // Algorithm for Vietnamese not found, but Chinese calendar is the same 97% of the time.
-            // If you can implement it, feel free to open a pull-request
+            // Korean and Vietnamese dates use KoreanLunarCalendar and VietnameseLunarCalendar.
             '/(chinese|vietnamese|korean)\s+(\d+-L?\d+)/i' => [$this, 'convertChineseDate'],
             $equinox                                       => [$this, 'interpolateEquinox'],
             '/(easter|orthodox)/i'                         => [$this, 'interpolateFixedDate'],

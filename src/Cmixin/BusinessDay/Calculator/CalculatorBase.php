@@ -5,6 +5,7 @@ namespace Cmixin\BusinessDay\Calculator;
 use Cmixin\BusinessDay\Calendar\CalendarExtensionChecker;
 use Cmixin\BusinessDay\Calendar\KoreanLunarCalendar;
 use Cmixin\BusinessDay\Calendar\LunarCalendar;
+use Cmixin\BusinessDay\Calendar\VietnameseLunarCalendar;
 use DateTime;
 
 /**
@@ -54,7 +55,11 @@ class CalculatorBase
 
     public function convertChineseDate($match)
     {
-        $calendar = strtolower($match[1]) === 'korean' ? KoreanLunarCalendar::class : LunarCalendar::class;
+        $calendars = [
+            'korean'     => KoreanLunarCalendar::class,
+            'vietnamese' => VietnameseLunarCalendar::class,
+        ];
+        $calendar = $calendars[strtolower($match[1])] ?? LunarCalendar::class;
         $date = new $calendar($this->year.'-'.$match[2]);
         $date = $date->toGregorian();
 
