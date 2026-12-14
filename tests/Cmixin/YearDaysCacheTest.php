@@ -2,7 +2,6 @@
 
 namespace Tests\Cmixin;
 
-use Carbon\Carbon;
 use Cmixin\BusinessDay;
 use Cmixin\BusinessDay\Util\YearDaysCache;
 use PHPUnit\Framework\TestCase;
