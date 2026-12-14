@@ -178,12 +178,12 @@ class YearDaysCacheTest extends TestCase
     {
         $carbon = static::CARBON_CLASS;
         $carbon::setHolidays('xx-first-yearly', [
-            'yearly' => '06-10',
+            'yearly'  => '06-10',
             'one-off' => '2026-06-10',
         ]);
         $carbon::setHolidays('xx-first-one-off', [
             'one-off' => '2026-06-10',
-            'yearly' => '06-10',
+            'yearly'  => '06-10',
         ]);
 
         $carbon::setHolidaysRegion('xx-first-yearly');
