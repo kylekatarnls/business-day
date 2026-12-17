@@ -84,7 +84,7 @@ class YearDaysCache
     private function isMemoizable(array $definitions): bool
     {
         foreach ($definitions as $definition) {
-            if (!is_string($definition)) {
+            if (is_callable($definition)) {
                 return false;
             }
         }
