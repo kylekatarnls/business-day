@@ -64,14 +64,12 @@ jobs:
         MATRIX_CONFIG: ${{ matrix.php }}-${{ matrix.setup }}
 
     - name: Code Climate Test Reporter
+      uses: qltysh/qlty-action/coverage@v2
       if: matrix.php == '8.5' && matrix.setup == 'stable'
-      uses: aktions/codeclimate-test-reporter@v1
       with:
-        codeclimate-test-reporter-id: ${{ secrets.CC_TEST_REPORTER_ID }}
-        command: after-build -t clover
-      env:
-        ACTIONS_ALLOW_UNSECURE_COMMANDS: true
-      continue-on-error: true
+        token: ${{ secrets.QLTY_COVERAGE_TOKEN }}
+        files: clover.xml
+        format: clover
 
     - name: Upload coverage reports to Codecov
       if: matrix.php == '8.5' && matrix.setup == 'stable'
