@@ -13,10 +13,12 @@ return [
     '05-01'                                           => 'Tarptautinė darbo diena',
     '08-15'                                           => 'Žolinė',
     '11-01'                                           => 'Visų šventųjų diena',
+    '11-02'                                           => 'Mirusiųjų atminimo (Vėlinių) diena',
     '12-24'                                           => 'Šv. Kūčios',
     'christmas'                                       => 'Šv. Kalėdos',
     'christmas-next-day'                              => '2. Kalėdų diena',
     'easter'                                          => 'Velykos',
+    'easter-p1'                                       => 'Antroji Velykų diena',
     'fathers-day'                                     => 'Tėvo diena',
     'mothers-day'                                     => 'Motinos diena',
 ];
