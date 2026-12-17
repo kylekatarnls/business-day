@@ -5,6 +5,7 @@ namespace Cmixin\BusinessDay;
 use Carbon\Carbon;
 use Cmixin\BusinessDay;
 use Cmixin\BusinessDay\Calculator\MixinConfigPropagator;
+use Cmixin\BusinessDay\Util\YearDaysCache;
 use SplObjectStorage;
 
 class Holiday extends YearCrawler
@@ -37,6 +38,13 @@ class Holiday extends YearCrawler
      * @var SplObjectStorage<object,callable>|null
      */
     public $workdayGetters = null;
+
+    /**
+     * Holidays and extra workdays of the years already computed.
+     *
+     * @var YearDaysCache|null
+     */
+    public $yearDaysCache = null;
 
     /**
      * Set the strategy to get the holiday ID from a date object.
@@ -95,17 +103,52 @@ class Holiday extends YearCrawler
      */
     public function getDBDayId()
     {
+        $mixin = $this;
+
         /**
          * Get the identifier of the current holiday or false if it's not a holiday.
          *
          * @return string|false
          */
-        return static function (string $getDays = 'getHolidays') {
+        return static function (string $getDays = 'getHolidays') use ($mixin) {
             /** @var Carbon|BusinessDay $self */
             $self = static::this();
 
             $date = $self->format('d/m');
             $year = $self->year;
+
+            // Same lists as $self->getHolidays() / $self->getExtraWorkdays() for the current region.
+            $definitions = $getDays === 'getHolidays'
+                ? ($mixin->holidays[$mixin->holidaysRegion] ?? [])
+                : ($getDays === 'getExtraWorkdays' ? ($mixin->workdays[$mixin->holidaysRegion] ?? []) : null);
+
+            if ($definitions !== null) {
+                if ($mixin->yearDaysCache === null) {
+                    $mixin->yearDaysCache = new YearDaysCache();
+                }
+
+                $cachedId = $mixin->yearDaysCache->find(
+                    $mixin->holidaysRegion,
+                    $getDays,
+                    $year,
+                    $date,
+                    $definitions,
+                    static function () use ($self, $year, $getDays) {
+                        $next = $self->getYearHolidaysNextFunction($year, 'string', $getDays);
+                        $pairs = [];
+
+                        while ($data = $next()) {
+                            $pairs[] = $data;
+                        }
+
+                        return $pairs;
+                    }
+                );
+
+                if ($cachedId !== null) {
+                    return $cachedId;
+                }
+            }
 
             $next = $self->getYearHolidaysNextFunction($year, 'string', $getDays);
 
