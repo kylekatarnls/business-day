@@ -20,6 +20,7 @@ use Tests\Cmixin\Traits\ConfigSetters;
 use Tests\Cmixin\Traits\Observable;
 use Tests\Cmixin\Traits\PreviousAndNext;
 use Tests\Fixture\CalculatorTester;
+use Tests\Fixture\MovableDay;
 
 /**
  * @group mutable
@@ -520,6 +521,38 @@ class BusinessDayTest extends TestCase
         self::assertSame('christmas-next-day', $date->getHolidayId());
         $carbon::setHolidaysRegion('si-national');
         self::assertSame('independence-day', $date->getHolidayId());
+    }
+
+    public function testCallableStringDayIsEvaluatedOnEachCheck()
+    {
+        $carbon = static::CARBON_CLASS;
+        $carbon::setHolidays('custom', [
+            'christmas' => '12-25',
+            'movable'   => MovableDay::class.'::get',
+        ]);
+        $carbon::setExtraWorkdays('custom', [
+            'movable-workday' => MovableDay::class.'::get',
+        ]);
+        $carbon::setHolidaysRegion('custom');
+        $fifth = $carbon::parse('2024-01-05');
+        $sixth = $carbon::parse('2024-01-06');
+
+        try {
+            MovableDay::$day = '01-05';
+            self::assertSame('movable', $fifth->getHolidayId());
+            self::assertFalse($sixth->getHolidayId());
+            self::assertSame('movable-workday', $fifth->getExtraWorkdayId());
+            self::assertFalse($sixth->getExtraWorkdayId());
+
+            // The callable may depend on anything, so its new result must be used even for an already checked year.
+            MovableDay::$day = '01-06';
+            self::assertFalse($fifth->getHolidayId());
+            self::assertSame('movable', $sixth->getHolidayId());
+            self::assertFalse($fifth->getExtraWorkdayId());
+            self::assertSame('movable-workday', $sixth->getExtraWorkdayId());
+        } finally {
+            MovableDay::$day = '01-05';
+        }
     }
 
     public function testGetHolidayName()
