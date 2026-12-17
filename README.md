@@ -5,7 +5,7 @@
 [![Latest Stable Version](https://poser.pugx.org/cmixin/business-day/v/stable.png)](https://packagist.org/packages/cmixin/business-day)
 [![GitHub Actions](https://github.com/kylekatarnls/business-day/workflows/Tests/badge.svg)](https://github.com/kylekatarnls/business-day/actions)
 [![Maintainability](https://qlty.sh/gh/kylekatarnls/projects/business-day/maintainability.svg)](https://qlty.sh/gh/kylekatarnls/projects/business-day)
-[![Test Coverage](https://codeclimate.com/github/kylekatarnls/business-day/badges/coverage.svg)](https://codecov.io/github/kylekatarnls/business-day/actions?branch=master)
+[![Test Coverage](https://qlty.sh/gh/kylekatarnls/business-day/badges/coverage.svg)](https://codecov.io/github/kylekatarnls/business-day/actions?branch=master)
 [![StyleCI](https://styleci.io/repos/129502391/shield?branch=master&style=flat)](https://styleci.io/repos/129502391)
 
 [Professionally supported nesbot/carbon is now available](https://tidelift.com/subscription/pkg/packagist-nesbot-carbon?utm_source=packagist-nesbot-carbon&utm_medium=referral&utm_campaign=readme)
