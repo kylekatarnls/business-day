@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Cmixin\BusinessDay\PHPStan;
 
 use Carbon\CarbonInterface;
+use Illuminate\Support\Facades\Date;
 use PHPStan\Reflection\ClassMemberReflection;
 use PHPStan\Reflection\ClassReflection;
 use PHPStan\Reflection\FunctionVariant;
@@ -63,7 +64,7 @@ final class BusinessDayMethodReflection implements MethodReflection
 
     public function isStatic(): bool
     {
-        return false;
+        return $this->classReflection->getName() === Date::class;
     }
 
     public function isPrivate(): bool
