@@ -118,9 +118,10 @@ class Holiday extends YearCrawler
             $year = $self->year;
 
             // Same lists as $self->getHolidays() / $self->getExtraWorkdays() for the current region.
+            $region = $mixin->holidaysRegion ?? '';
             $definitions = $getDays === 'getHolidays'
-                ? ($mixin->holidays[$mixin->holidaysRegion] ?? [])
-                : ($getDays === 'getExtraWorkdays' ? ($mixin->workdays[$mixin->holidaysRegion] ?? []) : null);
+                ? ($mixin->holidays[$region] ?? [])
+                : ($getDays === 'getExtraWorkdays' ? ($mixin->workdays[$region] ?? []) : null);
 
             if ($definitions !== null) {
                 if ($mixin->yearDaysCache === null) {
