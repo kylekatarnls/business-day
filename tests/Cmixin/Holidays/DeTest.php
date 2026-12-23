@@ -22,6 +22,7 @@ class DeTest extends TestCase
         $carbon::resetHolidays();
         $carbon::setHolidaysRegion('de-national');
 
+        self::assertSame('Good Friday', $carbon::parse('2024-03-29')->getHolidayName());
         self::assertFalse($carbon::parse('2024-03-31')->getHolidayName());
         self::assertFalse($carbon::parse('2024-10-31')->getHolidayName());
         self::assertSame('Reformation Day', $carbon::parse('2017-10-31')->getHolidayName());
@@ -31,5 +32,6 @@ class DeTest extends TestCase
         $carbon::setHolidaysRegion('de-bb');
 
         self::assertSame('Easter', $carbon::parse('2024-03-31')->getHolidayName());
+        self::assertSame('Pentecost', $carbon::parse('2024-05-19')->getHolidayName());
     }
 }
