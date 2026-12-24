@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Cmixin\BusinessDay\PHPStan;
 
 use Carbon\CarbonInterface;
+use Illuminate\Support\Facades\Date;
 use PHPStan\Reflection\ClassReflection;
 use PHPStan\Reflection\MethodReflection;
 use PHPStan\Reflection\MethodsClassReflectionExtension;
@@ -112,12 +113,11 @@ final class BusinessDayMethodsClassReflectionExtension implements MethodsClassRe
 
     public function hasMethod(ClassReflection $classReflection, string $methodName): bool
     {
-        // Only apply to Carbon classes
-        if ($classReflection->getName() !== CarbonInterface::class && !$classReflection->isSubclassOf(CarbonInterface::class)) {
-            return false;
-        }
-
-        return isset(self::METHOD_RETURN_TYPES[$methodName]);
+        return isset(self::METHOD_RETURN_TYPES[$methodName]) && (
+            $classReflection->getName() === Date::class ||
+            $classReflection->getName() === CarbonInterface::class ||
+            $classReflection->isSubclassOf(CarbonInterface::class)
+        );
     }
 
     public function getMethod(ClassReflection $classReflection, string $methodName): MethodReflection
@@ -137,6 +137,25 @@ final class BusinessDayMethodsClassReflectionExtension implements MethodsClassRe
 
         switch ($returnTypeString) {
             case 'fluent':
+                if ($classReflection->getName() === Date::class) {
+                    // Date arithmetic uses the configured Carbon class. Static setters need not return a date.
+                    switch ($methodName) {
+                        case 'addBusinessDays':
+                        case 'addBusinessDay':
+                        case 'subBusinessDays':
+                        case 'subtractBusinessDays':
+                        case 'subBusinessDay':
+                        case 'subtractBusinessDay':
+                        case 'nextBusinessDay':
+                        case 'currentOrNextBusinessDay':
+                        case 'previousBusinessDay':
+                        case 'currentOrPreviousBusinessDay':
+                            return new ObjectType(CarbonInterface::class);
+                    }
+
+                    return new MixedType();
+                }
+
                 return new ObjectType($classReflection->getName());
 
             case 'bool':
