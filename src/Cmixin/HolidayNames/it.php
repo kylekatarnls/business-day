@@ -8,6 +8,7 @@ return [
     'liberation-from-fascism'                             => 'Anniversario della caduta del Fascismo e Festa della Libertà',
     'the-feast-of-san-marino-and-the-republic'            => 'Festa di San Marino e di Fondazione della Repubblica',
     '10-01'                                               => 'Cerimonia di investitura dei Capitani Reggenti',
+    'saint-francis-day'                                   => 'San Francesco d\'Assisi',
     '11-01'                                               => 'Tutti i Santi',
     'commemoration-of-the-deceased'                       => 'Commemorazione dei defunti',
     'solemnity-of-mary,-mother-of-god'                    => 'Maria Santissima Madre di Dio',

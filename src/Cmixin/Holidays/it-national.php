@@ -10,6 +10,7 @@ return [
     '2nd-sunday-of-may'  => '= second Sunday of May',
     '06-02'              => '06-02',
     '08-15'              => '08-15',
+    'saint-francis-day'  => '= 10-04 if year >= 2026',
     '11-01'              => '11-01',
     '12-08'              => '12-08',
     'christmas'          => '12-25',
