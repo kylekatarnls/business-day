@@ -108,6 +108,7 @@ return [
     'radio-and-television-day'                                                                            => 'Radio and Television Day',
     'bulgarian-education-and-culture,-and-slavonic-literature-day'                                        => 'Bulgarian Education and Culture, and Slavonic Literature Day',
     'unification-day'                                                                                     => 'Unification Day',
+    'saint-francis-day'                                                                                   => 'Saint Francis of Assisi',
     'revival-leaders-day'                                                                                 => 'Revival Leaders\' Day',
     'accession-day'                                                                                       => 'Accession Day',
     'unity-day'                                                                                           => 'Unity Day',
