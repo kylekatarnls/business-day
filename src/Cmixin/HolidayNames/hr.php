@@ -15,6 +15,7 @@ return [
     '08-15'                                 => 'Velika Gospa',
     '11-01'                                 => 'Svi sveti',
     '11-02'                                 => 'Dušni dan',
+    'vukovar-remembrance-day'               => 'Dan sjećanja na žrtve Domovinskog rata i Dan sjećanja na žrtvu Vukovara i Škabrnje',
     '12-24'                                 => 'Badnji dan',
     'christmas'                             => 'Božić',
     'christmas-next-day'                    => 'Svetog Stjepana',

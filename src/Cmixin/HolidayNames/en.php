@@ -1071,6 +1071,8 @@ return [
     '2nd-monday-in-august'                                                                                => 'Carnival Monday',
     'tuesday-after-2nd-monday-in-august'                                                                  => 'Carnival Tuesday',
     '1st-monday-before-10-31'                                                                             => 'October Bank Holiday',
+    'statehood-day'                                                                                       => 'Statehood Day',
+    'vukovar-remembrance-day'                                                                             => 'Remembrance Day for the Victims of the Homeland War, Vukovar and Škabrnja',
     'st-brigids-day'                                                                                      => 'Saint Brigid\'s Day',
     '2022-03-18'                                                                                          => 'Day of Remembrance and Recognition',
     '2nd-friday-in-june'                                                                                  => 'Tourist Trophy, Senior Race Day',
