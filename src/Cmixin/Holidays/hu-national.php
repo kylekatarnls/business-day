@@ -7,6 +7,8 @@ return [
     '03-08'              => '03-08',
     '03-15'              => '03-15',
     '04-16'              => '04-16',
+    // Good Friday, public holiday since 2017
+    'easter-2'           => '= easter -2 if year >= 2017',
     'easter'             => '= easter',
     'easter-p1'          => '= easter 1',
     '05-01'              => '05-01',

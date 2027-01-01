@@ -29,6 +29,7 @@ return [
     'christmas'                                                   => 'Karácsony',
     'christmas-next-day'                                          => 'Karácsony másnapja',
     '12-31'                                                       => 'Szilveszter',
+    'easter-2'                                                    => 'Nagypéntek',
     'easter'                                                      => 'Húsvétvasárnap',
     'easter-1'                                                    => 'Húsvéthétfő',
     'easter-49'                                                   => 'Pünkösdvasárnap',
