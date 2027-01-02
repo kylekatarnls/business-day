@@ -11,6 +11,7 @@ return [
     'orthodox-p1'        => '= orthodox 1',
     '05-01'              => '05-01',
     'orthodox-49'        => '= orthodox 49',
+    'orthodox-50'        => '= orthodox 50',
     '2nd-sunday-of-may'  => '= second Sunday of May',
     '08-15'              => '08-15',
     '10-28'              => '10-28',
