@@ -2,6 +2,10 @@
 
 return [
     'new-year'           => '01-01',
+    'new-year-next-day'  => '01-02',
+    // Epiphany and Saint John the Baptist, public holidays since 2024
+    '01-06'              => '= 01-06 if year >= 2024',
+    'saint-john-baptist' => '= 01-07 if year >= 2024',
     '01-24'              => '01-24',
     '03-08'              => '03-08',
     'orthodox-2'         => '= orthodox -2',

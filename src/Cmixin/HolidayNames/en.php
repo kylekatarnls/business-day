@@ -294,6 +294,7 @@ return [
     'day-of-restoration-of-the-state-of-lithuania'                                                        => 'Day of Restoration of the State of Lithuania',
     'day-of-restoration-of-independence-of-lithuania'                                                     => 'Day of Restoration of Independence of Lithuania',
     'st.-john-s-day'                                                                                      => 'St. John\'s Day',
+    'saint-john-baptist'                                                                                  => 'Saint John the Baptist',
     'statehood-day'                                                                                       => 'Statehood Day',
     'restoration-of-independence-day'                                                                     => 'Restoration of Independence day',
     'midsummer'                                                                                           => 'Midsummer',
