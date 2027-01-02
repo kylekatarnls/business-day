@@ -654,6 +654,7 @@ return [
     '10-06'                                                                                               => 'Territory Day',
     'orthodox-48'                                                                                         => 'Ash Sunday',
     'orthodox-47'                                                                                         => 'Clean Monday',
+    'orthodox-50'                                                                                         => 'Orthodox Whit Monday',
     '03-25'                                                                                               => 'Annunciation, Anniversary of 1821 Revolution',
     '04-01'                                                                                               => 'Cyprus National Day',
     'easter-4'                                                                                            => 'Ugly Wednesday',
